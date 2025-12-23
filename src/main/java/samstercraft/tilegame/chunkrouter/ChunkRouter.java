@@ -26,6 +26,6 @@ public class ChunkRouter {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-
+        WorldTypeRouting ROUTING_WORLD_TYPE = new WorldTypeRouting();
     }
 }
