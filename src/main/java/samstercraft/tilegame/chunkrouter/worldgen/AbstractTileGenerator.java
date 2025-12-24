@@ -1,4 +1,4 @@
-package samstercraft.tilegame.chunkrouter.wordgen;
+package samstercraft.tilegame.chunkrouter.worldgen;
 
 public abstract class AbstractTileGenerator {
 

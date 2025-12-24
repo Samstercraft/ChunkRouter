@@ -1,6 +1,5 @@
-package samstercraft.tilegame.chunkrouter.wordgen;
+package samstercraft.tilegame.chunkrouter.worldgen;
 
-import net.minecraft.util.math.BlockPos;
 import samstercraft.tilegame.chunkrouter.ChunkRouter;
 
 import java.util.*;

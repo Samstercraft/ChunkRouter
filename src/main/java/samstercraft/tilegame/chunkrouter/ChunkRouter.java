@@ -1,12 +1,10 @@
 package samstercraft.tilegame.chunkrouter;
 
-import net.minecraft.init.Blocks;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import org.apache.logging.log4j.Logger;
-import samstercraft.tilegame.chunkrouter.wordgen.WorldTypeRouting;
+import samstercraft.tilegame.chunkrouter.worldgen.WorldTypeRouting;
 
 @Mod(modid = ChunkRouter.MODID, name = ChunkRouter.NAME, version = ChunkRouter.VERSION, dependencies = "required-after:forge@[14.23.5.2859,)", useMetadata = true)
 public class ChunkRouter {

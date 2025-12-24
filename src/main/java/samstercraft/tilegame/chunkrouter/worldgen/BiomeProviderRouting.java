@@ -1,4 +1,4 @@
-package samstercraft.tilegame.chunkrouter.wordgen;
+package samstercraft.tilegame.chunkrouter.worldgen;
 
 import net.minecraft.init.Biomes;
 import net.minecraft.util.math.BlockPos;
