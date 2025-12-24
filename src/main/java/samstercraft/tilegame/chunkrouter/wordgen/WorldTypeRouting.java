@@ -11,11 +11,6 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class WorldTypeRouting extends WorldType {
 
-    private final AbstractMapController controller = new TwoByTwoGridMapController(new Biome[]{
-            Biomes.PLAINS,
-            Biomes.DESERT
-    });
-
     public WorldTypeRouting() {
         super("routing");
     }
@@ -33,11 +28,11 @@ public class WorldTypeRouting extends WorldType {
 
     @Override
     public BiomeProvider getBiomeProvider(World world) {
-        return new BiomeProviderRouting(controller);
+        return new BiomeProviderRouting(world);
     }
 
     @Override
     public IChunkGenerator getChunkGenerator(World world, String generatorOptions) {
-        return new ChunkGeneratorRouting(world, controller);
+        return new ChunkGeneratorRouting(world);
     }
 }

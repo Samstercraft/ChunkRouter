@@ -17,7 +17,7 @@ public class ChunkRouter {
     @Mod.Instance
     public static ChunkRouter chunkRouter;
 
-    private static Logger logger;
+    public static Logger logger;
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {

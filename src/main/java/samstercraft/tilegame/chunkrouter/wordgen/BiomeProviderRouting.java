@@ -2,8 +2,10 @@ package samstercraft.tilegame.chunkrouter.wordgen;
 
 import net.minecraft.init.Biomes;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.BiomeProvider;
+import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -13,13 +15,25 @@ public class BiomeProviderRouting extends BiomeProvider {
     private final AbstractMapController controller;
     private final Biome[] biomePalette;
 
-    public BiomeProviderRouting(AbstractMapController controller) {
-        this.controller = controller;
+    public BiomeProviderRouting(@NotNull World world) {
+        this.controller = new TiledMapController(new Biome[]{
+                Biomes.OCEAN,
+                Biomes.PLAINS,
+                Biomes.DESERT,
+                Biomes.MESA,
+                Biomes.EXTREME_HILLS,
+                Biomes.FOREST,
+                Biomes.SWAMPLAND
+        }, new StandardTileGenerator(5, 64, 3), world.getSeed());
         this.biomePalette = controller.getBiomes();
     }
 
+    public AbstractMapController getController() {
+        return controller;
+    }
+
     @Override
-    public Biome getBiome(BlockPos pos, Biome ignored) {
+    public @NotNull Biome getBiome(@NotNull BlockPos pos, Biome ignored) {
         int chunkX = pos.getX() >> 4;
         int chunkZ = pos.getZ() >> 4;
         int id = controller.getTileID(chunkX, chunkZ);
@@ -32,12 +46,12 @@ public class BiomeProviderRouting extends BiomeProvider {
     }
 
     @Override
-    public Biome[] getBiomesForGeneration(Biome[] biomes, int x, int z, int width, int height) {
+    public Biome @NotNull [] getBiomesForGeneration(Biome[] biomes, int x, int z, int width, int height) {
         return this.getBiomes(biomes, x, z, width, height, true);
     }
 
     @Override  // ai generated method
-    public Biome[] getBiomes(@Nullable Biome[] listToReuse, int x, int z, int width, int height, boolean cacheFlag) {
+    public Biome @NotNull [] getBiomes(@Nullable Biome[] listToReuse, int x, int z, int width, int height, boolean cacheFlag) {
         if (listToReuse == null || listToReuse.length < width * height) {
             listToReuse = new Biome[width * height];
         }
@@ -103,7 +117,7 @@ public class BiomeProviderRouting extends BiomeProvider {
     }
 
     @Override
-    public boolean areBiomesViable(int x, int z, int radius, List<Biome> allowed) {
+    public boolean areBiomesViable(int x, int z, int radius, @NotNull List<Biome> allowed) {
         return false;
         // can't wait for this temporary method to cause many issues! :D
     }

@@ -19,44 +19,48 @@ import java.util.List;
 
 public class ChunkGeneratorRouting implements IChunkGenerator {
 
+    private static final String landSettings = "{\"seaLevel\":1, \"useWaterLakes\":false}";
+
+    private static final int waterLevel = 40;
+
     private final AbstractMapController controller;
     private final IChunkGenerator[] generators;
-    private final BiomeProvider[] singleBiomeProviders;
+    //private final BiomeProvider[] singleBiomeProviders;
     private final World world;
     private final Biome[] biomes;
 
-    public ChunkGeneratorRouting(World world, AbstractMapController controller) {
+    public ChunkGeneratorRouting(World world) {
         this.world = world;
-        this.controller = controller;
+        if(!(world.provider.getBiomeProvider() instanceof BiomeProviderRouting)) {throw new IllegalStateException("Found world with invalid biome provider");}
+        this.controller = ((BiomeProviderRouting) world.provider.getBiomeProvider()).getController();
         this.biomes = controller.getBiomes();
+
         int numBiomes = biomes.length;
 
-        // scuffed but it should work
-        controller.setSeed(world.getSeed());
-
-        generators = new IChunkGenerator[numBiomes];
-        singleBiomeProviders = new BiomeProvider[numBiomes];
+        this.generators = new IChunkGenerator[numBiomes];
+        //this.singleBiomeProviders = new BiomeProvider[numBiomes];
 
         for (int i = 0; i < numBiomes; i++) {
-            generators[i] = new ChunkGeneratorOverworld(world, world.getSeed() + (long) i, true, "");
-            singleBiomeProviders[i] = new BiomeProviderConstant(biomes[i]);
+            generators[i] = new ChunkGeneratorOverworld(world, world.getSeed() + (long) i, true, landSettings);
+            //singleBiomeProviders[i] = new BiomeProviderConstant(biomes[i]);
         }
 
         // hardcode any biome IDs to use a different IChunkGenerator here. Example:
         // generators[1] = new ChunkGeneratorFlat(world, world.getSeed(), true, "");
+        // if making a new world type, just make a subclass of this with differently hardcoded generators if needed
+        // hopefully this can be a config later
 
+        generators[0] = new ChunkGeneratorFlat(world, world.getSeed(), false, "3;minecraft:bedrock,5*minecraft:stone,5*minecraft:dirt,5*minecraft:sand," + (waterLevel - 15) + "*minecraft:water");
     }
 
     @Override
     public Chunk generateChunk(int x, int z) {
-        int id = controller.getTileID(x, z);
-        return generators[id].generateChunk(x, z);
+        return getChunkGenerator(x, z).generateChunk(x, z);
     }
 
     @Override
     public void populate(int x, int z) {
-        int id = controller.getTileID(x, z);
-        generators[id].populate(x, z);
+        getChunkGenerator(x, z).populate(x, z);
     }
 
     @Override
@@ -83,6 +87,11 @@ public class ChunkGeneratorRouting implements IChunkGenerator {
     @Override
     public boolean isInsideStructure(World worldIn, String structureName, BlockPos pos) {
         return false;
+    }
+
+    private IChunkGenerator getChunkGenerator(int x, int z) {
+        int id = controller.getTileID(x, z);
+        return generators[id];
     }
 
     // to be removed, but I'll keep if for now in case I need an example of Reflection later
